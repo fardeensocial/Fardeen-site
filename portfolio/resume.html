@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fardeen Ahmed — Resume</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{font-size:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{
+      font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+      background:#0a0a0f;color:#e2e8f0;line-height:1.6;
+      min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 16px
+    }
+    .page{
+      max-width:900px;width:100%;
+      background:linear-gradient(135deg,#0d0d14,#111120);
+      border:1px solid rgba(0,240,255,0.08);
+      border-radius:20px;padding:48px 44px;
+      box-shadow:0 0 60px rgba(0,240,255,0.04),0 20px 60px rgba(0,0,0,0.5);
+      position:relative;overflow:hidden
+    }
+    .page::before{
+      content:'';position:absolute;top:-50%;left:-50%;
+      width:200%;height:200%;
+      background:radial-gradient(circle at 30% 20%,rgba(0,240,255,0.03),transparent 50%),
+                 radial-gradient(circle at 70% 80%,rgba(168,85,247,0.03),transparent 50%);
+      pointer-events:none
+    }
+    
+    /* Header */
+    .header{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;margin-bottom:36px;position:relative;z-index:1}
+    .header-left h1{
+      font-size:2.2rem;font-weight:800;color:#fff;
+      text-shadow:0 0 20px rgba(0,240,255,0.15);
+      letter-spacing:-0.5px;line-height:1.1;margin-bottom:4px
+    }
+    .header-left .title{
+      font-size:1.05rem;color:#00f0ff;font-weight:500;
+      text-shadow:0 0 8px rgba(0,240,255,0.3);margin-bottom:12px
+    }
+    .header-right{text-align:right;flex-shrink:0}
+    .contact-line{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-size:0.85rem;color:#94a3b8;margin-bottom:6px}
+    .contact-line i{color:#00f0ff;width:16px;text-align:center;font-size:0.8rem}
+    .contact-line a{color:#94a3b8;text-decoration:none;transition:color .2s}
+    .contact-line a:hover{color:#00f0ff}
+    
+    /* Divider */
+    .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,240,255,0.15),rgba(168,85,247,0.15),transparent);margin-bottom:28px;position:relative;z-index:1}
+    
+    /* Sections */
+    .section{margin-bottom:28px;position:relative;z-index:1}
+    .section-title{
+      font-size:0.75rem;font-weight:700;color:#00f0ff;text-transform:uppercase;
+      letter-spacing:2.5px;margin-bottom:14px;
+      text-shadow:0 0 8px rgba(0,240,255,0.2)
+    }
+    .section-title::after{content:'';display:inline-block;width:30px;height:1px;background:rgba(0,240,255,0.2);margin-left:12px;vertical-align:middle}
+    .section-text{color:#94a3b8;font-size:0.92rem;line-height:1.7;max-width:680px}
+    
+    /* Grid layouts */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    
+    /* Education items */
+    .edu-item{margin-bottom:16px}
+    .edu-item:last-child{margin-bottom:0}
+    .edu-item h4{font-size:1rem;font-weight:700;color:#fff;margin-bottom:2px}
+    .edu-item .edu-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+    .edu-badge{
+      font-size:0.65rem;padding:2px 10px;border-radius:12px;font-weight:600;letter-spacing:0.5px
+    }
+    .edu-badge.completed{background:rgba(0,240,255,0.1);color:#00f0ff;border:1px solid rgba(0,240,255,0.2)}
+    .edu-badge.current{background:rgba(168,85,247,0.12);color:#a855f7;border:1px solid rgba(168,85,247,0.25)}
+    .edu-item p{color:#64748b;font-size:0.82rem}
+    
+    /* Skills */
+    .skill-tag{
+      display:inline-block;padding:6px 16px;border-radius:20px;
+      font-size:0.8rem;font-weight:500;color:#00f0ff;
+      background:rgba(0,240,255,0.04);border:1px solid rgba(0,240,255,0.1);
+      transition:all .2s
+    }
+    .skill-tag:hover{border-color:rgba(0,240,255,0.3);box-shadow:0 0 15px rgba(0,240,255,0.06);transform:translateY(-1px)}
+    .skills-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+    .skill-cat{margin-bottom:18px}
+    .skill-cat:last-child{margin-bottom:0}
+    .skill-cat h5{font-size:0.78rem;color:#64748b;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+    
+    /* Projects */
+    .proj-item{margin-bottom:18px;padding:18px 20px;background:rgba(255,255,255,0.02);border-radius:12px;border:1px solid rgba(255,255,255,0.04);transition:border-color .2s}
+    .proj-item:hover{border-color:rgba(0,240,255,0.1)}
+    .proj-item:last-child{margin-bottom:0}
+    .proj-item h4{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:4px}
+    .proj-item p{font-size:0.82rem;color:#64748b;margin-bottom:8px;line-height:1.5}
+    .proj-tags{display:flex;gap:6px;flex-wrap:wrap}
+    .proj-tag{font-size:0.65rem;padding:2px 10px;border-radius:12px;background:rgba(0,240,255,0.05);color:#00f0ff;border:1px solid rgba(0,240,255,0.1);font-weight:500}
+    
+    /* Footer */
+    .footer-note{text-align:center;padding-top:20px;border-top:1px solid rgba(255,255,255,0.04);margin-top:12px;position:relative;z-index:1}
+    .footer-note p{font-size:0.75rem;color:#475569;letter-spacing:1px}
+    .footer-note .highlight{color:#00f0ff}
+    
+    /* Print styles */
+    @media print{
+      body{background:#fff;padding:0;display:block}
+      .page{box-shadow:none;border:none;border-radius:0;padding:36px 32px;background:#fff;max-width:100%}
+      .page::before{display:none}
+      .header-left h1{color:#111;text-shadow:none}
+      .header-left .title{color:#0891b2;text-shadow:none}
+      .section-title{color:#0891b2}
+      .section-title::after{background:#0891b2}
+      .section-text,.contact-line,.contact-line a{color:#555}
+      .edu-item h4{color:#111}
+      .edu-item p{color:#666}
+      .edu-badge.completed{background:#e0f2fe;color:#0891b2;border-color:#bae6fd}
+      .edu-badge.current{background:#f3e8ff;color:#7c3aed;border-color:#d8b4fe}
+      .skill-tag{color:#0891b2;background:#f0f9ff;border-color:#bae6fd}
+      .proj-item{background:#f8fafc;border-color:#e2e8f0}
+      .proj-item h4{color:#111}
+      .proj-item p{color:#555}
+      .proj-tag{color:#0891b2;background:#f0f9ff}
+      .footer-note p{color:#94a3b8}
+      .footer-note .highlight{color:#0891b2}
+      .divider{background:linear-gradient(90deg,transparent,#cbd5e1,transparent)}
+      .contact-line i{color:#0891b2}
+      .skill-tag:hover,.proj-item:hover{transform:none;box-shadow:none}
+      .header-right .contact-line:last-child{margin-bottom:0}
+    }
+    
+    @media(max-width:768px){
+      .header{flex-direction:column;gap:16px}
+      .header-right{text-align:left;width:100%}
+      .contact-line{justify-content:flex-start}
+      .grid-2,.grid-3{grid-template-columns:1fr;gap:16px}
+      .page{padding:28px 20px}
+      .header-left h1{font-size:1.6rem}
+      body{padding:16px}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Mohammed Fardeen Ahmed</h1>
+      <div class="title">Future Developer &amp; Tech Enthusiast</div>
+    </div>
+    <div class="header-right">
+      <div class="contact-line"><i class="fas fa-phone-alt"></i> 01882547329</div>
+      <div class="contact-line"><i class="fas fa-envelope"></i> <a href="mailto:fardeensocial@gmail.com">fardeensocial@gmail.com</a></div>
+      <div class="contact-line"><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROFILE -->
+  <div class="section">
+    <div class="section-title">Profile</div>
+    <p class="section-text">
+      Passionate learner and tech enthusiast from Dhaka, Bangladesh, currently pursuing a degree in 
+      <strong style="color:#00f0ff;font-weight:600">Computer Science &amp; Engineering (CSE)</strong>. 
+      Completed SSC and HSC with a strong academic record. Driven by a desire to build digital experiences 
+      that combine clean aesthetics with robust functionality. Eager to apply growing technical skills 
+      to real-world projects and continue learning from experienced professionals.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- EDUCATION + SKILLS -->
+  <div class="grid-2">
+    <div class="section">
+      <div class="section-title">Education</div>
+      <div class="edu-item">
+        <h4>CSE — Computer Science &amp; Engineering</h4>
+        <div class="edu-meta"><span class="edu-badge current">Studying</span></div>
+        <p>Currently pursuing — building foundations in algorithms, data structures, OOP, and modern software engineering.</p>
+      </div>
+      <div class="edu-item">
+        <h4>Higher Secondary Certificate (HSC)</h4>
+        <div class="edu-meta"><span class="edu-badge completed">Completed</span></div>
+        <p>Higher Secondary Certificate</p>
+      </div>
+      <div class="edu-item">
+        <h4>Secondary School Certificate (SSC)</h4>
+        <div class="edu-meta"><span class="edu-badge completed">Completed</span></div>
+        <p>Secondary School Certificate</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Technical Skills</div>
+      <div class="skill-cat">
+        <h5>Frontend</h5>
+        <div class="skills-list">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h5>Backend &amp; Languages</h5>
+        <div class="skills-list">
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h5>Tools</h5>
+        <div class="skills-list">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Figma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="section-title">Featured Projects</div>
+    <div class="grid-3">
+      <div class="proj-item">
+        <h4>E-Commerce Platform</h4>
+        <p>Full-stack online store with real-time inventory, payment integration, and admin dashboard.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="proj-item">
+        <h4>AI Chat Assistant</h4>
+        <p>Intelligent chatbot with natural language processing and context-aware responses.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">TensorFlow</span>
+          <span class="proj-tag">Flask</span>
+        </div>
+      </div>
+      <div class="proj-item">
+        <h4>Analytics Dashboard</h4>
+        <p>Real-time data visualization dashboard with interactive charts and export features.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">D3.js</span>
+          <span class="proj-tag">Firebase</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-note">
+    <p>✦ Available for opportunities — <span class="highlight">let's connect</span> ✦</p>
+  </div>
+
+</div>
+</body>
+</html>

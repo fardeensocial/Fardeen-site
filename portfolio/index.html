@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06060b" />
+  <meta name="description" content="Mohammed Fardeen Ahmed — Portfolio of a passionate developer and tech enthusiast from Dhaka, Bangladesh." />
+  <meta name="keywords" content="Fardeen Ahmed, portfolio, developer, CSE, Bangladesh, web developer, react" />
+  <meta name="author" content="Mohammed Fardeen Ahmed" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mohammed Fardeen Ahmed | Portfolio" />
+  <meta property="og:description" content="Passionate developer &amp; tech enthusiast — CSE student from Dhaka, Bangladesh." />
+  <meta property="og:image" content="photo.jpg" />
+  <meta property="og:url" content="https://fardeenahmed.dev" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mohammed Fardeen Ahmed | Portfolio" />
+  <meta name="twitter:description" content="Passionate developer &amp; tech enthusiast — CSE student from Dhaka, Bangladesh." />
+  <meta name="twitter:image" content="photo.jpg" />
+
+  <!-- Favicon (inline SVG data-uri) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2306060b'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%2300f0ff' font-family='monospace' font-weight='bold'>F</text></svg>" />
+  <link rel="alternate icon" href="favicon.ico" />
+
+  <title>Mohammed Fardeen Ahmed | Portfolio</title>
+
+  <!-- JSON-LD Structured Data (Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mohammed Fardeen Ahmed",
+    "givenName": "Fardeen",
+    "familyName": "Ahmed",
+    "email": "fardeensocial@gmail.com",
+    "telephone": "01882547329",
+    "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+    "jobTitle": "CSE Student & Developer",
+    "url": "https://fardeenahmed.dev",
+    "sameAs": [
+      "https://facebook.com/fardeenahmed",
+      "https://linkedin.com/in/fardeenahmed",
+      "https://github.com/fardeenahmed"
+    ],
+    "knowsAbout": ["Web Development", "React", "JavaScript", "TypeScript", "C++", "Python"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== PRELOADER ===== -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-ring">
+      <div class="preloader-ring-inner"></div>
+    </div>
+    <span class="preloader-text">Fardeen Ahmed</span>
+  </div>
+
+  <!-- ===== SKIP TO CONTENT (accessibility) ===== -->
+  <a href="#hero" class="skip-link">Skip to content</a>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="cursor-dot" data-cursor-dot></div>
+  <div class="cursor-ring" data-cursor-ring></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-container">
+      <a href="#hero" class="logo" data-nav-link>Fardeen Ahmed</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="nav-link active" data-nav-item>Home</a></li>
+        <li><a href="#about" class="nav-link" data-nav-item>About</a></li>
+        <li><a href="#education" class="nav-link" data-nav-item>Education</a></li>
+        <li><a href="#skills" class="nav-link" data-nav-item>Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-nav-item>Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-nav-item>Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile menu backdrop -->
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-greeting" data-reveal>Hello, I'm</p>
+        <h1 class="hero-name" data-reveal>
+          <span class="hero-name-glow"></span>
+          Mohammed Fardeen Ahmed
+        </h1>
+        <div class="hero-typing" data-reveal>
+          <span class="typing-text" id="typing-text"></span>
+          <span class="typing-cursor">|</span>
+        </div>
+        <p class="hero-location" data-reveal>
+          <i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a href="#contact" class="btn-glow">
+            <span class="btn-text">Contact Me</span>
+            <span class="btn-bg"></span>
+          </a>
+          <a href="resume.html" class="btn-glow btn-outline" download="Fardeen_Ahmed_Resume.html">
+            <span class="btn-text"><i class="fas fa-download"></i> Resume</span>
+            <span class="btn-bg"></span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-image-wrapper" data-reveal>
+        <div class="hero-image-rotate"></div>
+        <div class="hero-image-glow"></div>
+        <div class="hero-image-inner">
+          <img src="photo.jpg" alt="Mohammed Fardeen Ahmed" class="hero-image" loading="eager" />
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title" data-reveal><span class="neon-text">About</span> Me</h2>
+      <div class="about-card glass tilt-card" data-reveal data-delay="100">
+        <div class="about-content">
+          <div class="about-avatar-wrapper">
+            <div class="about-avatar-border"></div>
+            <img src="photo.jpg" alt="Mohammed Fardeen Ahmed" class="about-avatar" loading="lazy" />
+          </div>
+          <div class="about-text">
+            <p>
+              I'm <strong class="highlight">Mohammed Fardeen Ahmed</strong>, a passionate learner and tech enthusiast
+              from Dhaka, Bangladesh. I'm currently pursuing my degree in <strong>Computer Science & Engineering (CSE)</strong>,
+              where I dive deep into algorithms, data structures, and modern software engineering. I have completed my SSC and HSC
+              and am on a journey to explore the world of technology, creative problem-solving, and futuristic design.
+              I believe in building things that matter — combining aesthetics with functionality to create digital experiences
+              that stand out.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES ==================== -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title" data-reveal><span class="neon-text">What I</span> Do</h2>
+      <div class="services-grid">
+        <div class="service-card glass tilt-card" data-reveal data-delay="0">
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <h3>Web Development</h3>
+          <p>Responsive, modern websites and web applications using cutting-edge technologies and best practices.</p>
+        </div>
+        <div class="service-card glass tilt-card" data-reveal data-delay="100">
+          <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+          <h3>UI/UX Design</h3>
+          <p>Beautiful, intuitive interfaces crafted with attention to every detail and user experience.</p>
+        </div>
+        <div class="service-card glass tilt-card" data-reveal data-delay="200">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Responsive Design</h3>
+          <p>Pixel-perfect layouts that work seamlessly across all devices and screen sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS ==================== -->
+  <section class="section section-stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item glass" data-reveal data-delay="0">
+          <span class="stat-number" data-count="12">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-label">Projects Done</span>
+        </div>
+        <div class="stat-item glass" data-reveal data-delay="100">
+          <span class="stat-number" data-count="6">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-label">Technologies</span>
+        </div>
+        <div class="stat-item glass" data-reveal data-delay="200">
+          <span class="stat-number" data-count="100">0</span>
+          <span class="stat-percent">%</span>
+          <span class="stat-label">Commitment</span>
+        </div>
+        <div class="stat-item glass" data-reveal data-delay="300">
+          <span class="stat-number" data-count="24">0</span>
+          <span class="stat-plus">/</span>
+          <span class="stat-number" data-count="7">0</span>
+          <span class="stat-label">Available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION ==================== -->
+  <section id="education" class="section">
+    <div class="container">
+      <h2 class="section-title" data-reveal><span class="neon-text">My</span> Education</h2>
+      <div class="timeline">
+        <div class="timeline-item" data-reveal data-delay="100">
+          <div class="timeline-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="timeline-content glass tilt-card">
+            <div class="timeline-dot"></div>
+            <h3>SSC <span class="timeline-status completed">Completed</span></h3>
+            <p>Secondary School Certificate</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-reveal data-delay="200">
+          <div class="timeline-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="timeline-content glass tilt-card">
+            <div class="timeline-dot"></div>
+            <h3>HSC <span class="timeline-status completed">Completed</span></h3>
+            <p>Higher Secondary Certificate</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-reveal data-delay="300">
+          <div class="timeline-icon"><i class="fas fa-laptop-code"></i></div>
+          <div class="timeline-content glass tilt-card">
+            <div class="timeline-dot"></div>
+            <h3>CSE <span class="timeline-status current">Studying</span></h3>
+            <p>Currently pursuing a degree in Computer Science &amp; Engineering. Building a strong foundation in algorithms, data structures, OOP, and modern development practices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title" data-reveal><span class="neon-text">My</span> Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-item glass tilt-card" data-reveal data-delay="0">
+          <div class="skill-circle" data-percent="85">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g1)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fab fa-html5"></i>
+            <span class="skill-percent">85%</span>
+            <span class="skill-label">HTML</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="50">
+          <div class="skill-circle" data-percent="80">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g2)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fab fa-css3-alt"></i>
+            <span class="skill-percent">80%</span>
+            <span class="skill-label">CSS</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="100">
+          <div class="skill-circle" data-percent="70">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g3)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fab fa-js"></i>
+            <span class="skill-percent">70%</span>
+            <span class="skill-label">JavaScript</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="150">
+          <div class="skill-circle" data-percent="75">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g4)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fab fa-js-square"></i>
+            <span class="skill-percent">75%</span>
+            <span class="skill-label">TypeScript</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="200">
+          <div class="skill-circle" data-percent="80">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g5)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fab fa-react"></i>
+            <span class="skill-percent">80%</span>
+            <span class="skill-label">React</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="250">
+          <div class="skill-circle" data-percent="75">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g6)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fas fa-wind"></i>
+            <span class="skill-percent">75%</span>
+            <span class="skill-label">Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="300">
+          <div class="skill-circle" data-percent="65">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g7)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fab fa-node-js"></i>
+            <span class="skill-percent">65%</span>
+            <span class="skill-label">Node.js</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="350">
+          <div class="skill-circle" data-percent="60">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g8" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g8)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fab fa-python"></i>
+            <span class="skill-percent">60%</span>
+            <span class="skill-label">Python</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="400">
+          <div class="skill-circle" data-percent="70">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g9" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g9)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fab fa-git-alt"></i>
+            <span class="skill-percent">70%</span>
+            <span class="skill-label">Git</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="450">
+          <div class="skill-circle" data-percent="60">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g10" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g10)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fas fa-database"></i>
+            <span class="skill-percent">60%</span>
+            <span class="skill-label">SQL</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="500">
+          <div class="skill-circle" data-percent="65">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g11" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g11)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fas fa-leaf"></i>
+            <span class="skill-percent">65%</span>
+            <span class="skill-label">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-item glass tilt-card" data-reveal data-delay="550">
+          <div class="skill-circle" data-percent="60">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="g12" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#g12)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <i class="skill-icon fas fa-terminal"></i>
+            <span class="skill-percent">60%</span>
+            <span class="skill-label">C++</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title" data-reveal><span class="neon-text">Featured</span> Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card glass tilt-card" data-reveal data-delay="0">
+          <div class="project-card-bg"></div>
+          <div class="project-card-content">
+            <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+            <h3>E-Commerce Platform</h3>
+            <p>A full-stack online store with real-time inventory, payment integration, and admin dashboard.</p>
+            <div class="project-tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">MongoDB</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
+              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card glass tilt-card" data-reveal data-delay="100">
+          <div class="project-card-bg"></div>
+          <div class="project-card-content">
+            <div class="project-icon"><i class="fas fa-robot"></i></div>
+            <h3>AI Chat Assistant</h3>
+            <p>An intelligent chatbot powered by natural language processing with context-aware responses.</p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">TensorFlow</span>
+              <span class="tag">Flask</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
+              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card glass tilt-card" data-reveal data-delay="200">
+          <div class="project-card-bg"></div>
+          <div class="project-card-content">
+            <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Analytics Dashboard</h3>
+            <p>A real-time data visualization dashboard with interactive charts, filters, and export capabilities.</p>
+            <div class="project-tags">
+              <span class="tag">React</span>
+              <span class="tag">D3.js</span>
+              <span class="tag">Firebase</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
+              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title" data-reveal><span class="neon-text">Get In</span> Touch</h2>
+      <div class="contact-wrapper">
+        <div class="contact-info glass" data-reveal data-delay="0">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:01882547329">01882547329</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Location</h4>
+              <p>Dhaka, Bangladesh</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:fardeensocial@gmail.com">fardeensocial@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form glass" id="contact-form" data-reveal data-delay="100" novalidate>
+          <div class="form-group floating-group">
+            <input type="text" id="name" class="floating-input" required autocomplete="name" />
+            <label for="name" class="floating-label">Your Name</label>
+            <span class="form-line"></span>
+            <span class="form-error" id="name-error"></span>
+          </div>
+          <div class="form-group floating-group">
+            <input type="email" id="email" class="floating-input" required autocomplete="email" />
+            <label for="email" class="floating-label">Your Email</label>
+            <span class="form-line"></span>
+            <span class="form-error" id="email-error"></span>
+          </div>
+          <div class="form-group floating-group">
+            <textarea id="message" class="floating-input" rows="4" required></textarea>
+            <label for="message" class="floating-label">Your Message</label>
+            <span class="form-line"></span>
+            <span class="form-error" id="message-error"></span>
+          </div>
+          <button type="submit" class="btn-glow btn-submit">
+            <span class="btn-submit-text">Send Message</span>
+            <span class="btn-submit-icon"><i class="fas fa-paper-plane"></i></span>
+            <div class="btn-submit-success">
+              <i class="fas fa-check"></i> Sent!
+            </div>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BACK TO TOP ==================== -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-socials">
+        <a href="https://facebook.com/fardeenahmed" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com/fardeenahmed" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com/fardeenahmed" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com/in/fardeenahmed" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/fardeenahmed" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year"></span> Mohammed Fardeen Ahmed. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
